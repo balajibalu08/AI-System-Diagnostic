@@ -1,0 +1,116 @@
+# ==========================================================
+# AI System Diagnostic Assistant
+# Global Application Configuration
+# ==========================================================
+
+application:
+  name: AI System Diagnostic Assistant
+  version: 1.0.0
+  environment: development
+  debug: true
+
+# ==========================================================
+# AI Configuration
+# ==========================================================
+
+ai:
+  default_model: gpt-4.1
+  temperature: 0.2
+  max_tokens: 4096
+  request_timeout: 120
+  retry_attempts: 3
+
+# ==========================================================
+# Workflow Configuration
+# ==========================================================
+
+workflow:
+  default_workflow: sequential
+  max_concurrent_agents: 5
+  workflow_timeout: 300
+  continue_on_failure: false
+  save_execution_history: true
+
+# ==========================================================
+# Feature Flags
+# ==========================================================
+
+features:
+  sequential_workflow: true
+  concurrent_workflow: true
+  handoff_workflow: true
+  chat_group_workflow: true
+  magnetic_workflow: true
+
+  knowledge_agent: true
+  report_generation: true
+
+# ==========================================================
+# Tool Configuration
+# ==========================================================
+
+tools:
+  enabled: true
+  timeout: 60
+  retry_attempts: 2
+  cache_enabled: false
+
+# ==========================================================
+# Logging
+# ==========================================================
+
+logging:
+  console: true
+  file: true
+  filename: logs/application.log
+  level: DEBUG
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+  datefmt: "%Y-%m-%d %H:%M:%S" 
+
+# ==========================================================
+# Reports
+# ==========================================================
+
+reports:
+  enabled: true
+  output_directory: reports/
+  default_format: json
+  include_timestamp: true
+  include_recommendations: true
+
+# ==========================================================
+# Paths
+# ==========================================================
+
+paths:
+  logs: logs/
+  reports: reports/
+  temp: temp/
+
+# ==========================================================
+# Performance
+# ==========================================================
+
+performance:
+  async_execution: true
+  worker_threads: 5
+  max_parallel_tasks: 5
+
+# ==========================================================
+# Security
+# ==========================================================
+
+security:
+  max_request_size_mb: 10
+  allow_file_upload: false
+  request_timeout: 300
+
+# ==========================================================
+# User Interface
+# ==========================================================
+
+ui:
+  show_execution_flow: true
+  show_agent_execution_time: true
+  show_workflow_name: true
+  show_diagnostic_summary: true
